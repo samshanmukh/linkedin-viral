@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.impeccable/
+
+# Scraped LinkedIn data (real people's posts and profiles: not published)
+LinkedIn posts.json
+LinkedIn posts (all).json
+posts.json
+brightdata_raw/
+
+# Large legacy transformer weights (over GitHub's 100 MB limit)
+checkpoint_pro.pt

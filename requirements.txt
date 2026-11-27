@@ -1,0 +1,11 @@
+# App and gradient-boosting model
+numpy>=2.0
+scikit-learn>=1.5
+scipy>=1.13
+
+# Legacy transformer (model.py, train.py, main.py) only
+torch>=2.3
+pillow>=10.0
+
+# Optional: Playwright-based scraper (scrape_linkedin.py, update_linkedin_followers.py)
+# playwright>=1.45
