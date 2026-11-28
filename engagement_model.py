@@ -37,7 +37,8 @@ def _regressor(loss="squared_error", quantile=None):
     return HistGradientBoostingRegressor(**kwargs)
 
 
-def load_training_posts(path=os.path.join(PROJECT_DIR, "posts.json")):
+def load_training_posts(path=None):
+    path = path or default_training_path()
     with open(path, encoding="utf-8") as f:
         posts = json.load(f)["posts"]
     seen, unique = set(), []
@@ -49,7 +50,14 @@ def load_training_posts(path=os.path.join(PROJECT_DIR, "posts.json")):
     return unique
 
 
-def train(path=os.path.join(PROJECT_DIR, "posts.json")):
+def default_training_path():
+    """posts_all.json (original + Bright Data posts) when present, else posts.json."""
+    combined = os.path.join(PROJECT_DIR, "posts_all.json")
+    return combined if os.path.exists(combined) else os.path.join(PROJECT_DIR, "posts.json")
+
+
+def train(path=None):
+    path = path or default_training_path()
     posts = load_training_posts(path)
     X, names = feature_matrix(posts, include_days_ago=False)
     likes = np.log1p(np.array([max(0, p["likes"]) for p in posts], float))

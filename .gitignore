@@ -17,3 +17,4 @@ brightdata_raw/
 
 # Large legacy transformer weights (over GitHub's 100 MB limit)
 checkpoint_pro.pt
+posts_all.json

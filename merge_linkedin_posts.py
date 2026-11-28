@@ -375,8 +375,11 @@ def merge_posts(source_json, output_json, dry_run=False):
     for post in incoming_posts:
         identity = _post_identity(post)
         if identity in identity_indexes:
-            existing_post = existing_posts[identity_indexes[identity]]
-            existing_post.update(post)
+            index = identity_indexes[identity]
+            # A repeat within the incoming batch points into additions, not existing_posts.
+            target = (existing_posts[index] if index < len(existing_posts)
+                      else additions[index - len(existing_posts)])
+            target.update(post)
             updated_count += 1
             continue
         additions.append(post)

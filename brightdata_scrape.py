@@ -66,7 +66,10 @@ def _clean_seed(url):
 
 
 def load_seeds():
+    """Authors from the original file plus every author found in earlier snapshots."""
     posts = json.load(open(SEED_FILE, encoding="utf-8"))
+    for path in glob.glob(os.path.join(RAW_DIR, "sd_*.json")):
+        posts += [r for r in json.load(open(path, encoding="utf-8")) if isinstance(r, dict)]
     seeds = {_clean_seed(p["use_url"]) for p in posts
              if p.get("use_url") and "*" not in p["use_url"]
              and ("/in/" in p["use_url"] or "/company/" in p["use_url"])}
@@ -123,7 +126,7 @@ def run_batch(seeds, token, limit_per_input, start_date):
 def combine():
     """Merge original + scraped raw records, de-duplicated by post id/url."""
     merged, seen = [], set()
-    files = [SEED_FILE] + sorted(glob.glob(os.path.join(RAW_DIR, "s_*.json")))
+    files = [SEED_FILE] + sorted(glob.glob(os.path.join(RAW_DIR, "sd_*.json")))
     for path in files:
         for r in json.load(open(path, encoding="utf-8")):
             if not isinstance(r, dict) or r.get("error") or not r.get("post_text"):
